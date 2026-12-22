@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1085455817469",
+    "project_id": "ict602-project-559d6",
+    "storage_bucket": "ict602-project-559d6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1085455817469:android:b928dbf50d9763a28afc94",
+        "android_client_info": {
+          "package_name": "com.example.ict602_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-V2xl3q42g96eD4U9NIcQVnwbh8w3Ddo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

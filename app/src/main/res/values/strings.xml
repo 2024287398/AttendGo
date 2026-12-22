@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">AttendGo</string>
+    <string name="title_activity_pick_location">PickLocationActivity</string>
+    <string name="title_activity_venue_map">VenueMapActivity</string>
+</resources>

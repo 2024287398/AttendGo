@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default colours (keep) -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- AttendGo colours -->
+    <color name="primary">#1D4ED8</color>        <!-- main blue -->
+    <color name="primary_dark">#1E3A8A</color>   <!-- dark blue -->
+    <color name="primary_light">#EFF6FF</color>  <!-- light blue background -->
+    <color name="background">#F8FAFC</color>     <!-- screen background -->
+    <color name="text_main">#0F172A</color>      <!-- main text -->
+    <color name="text_muted">#475569</color>     <!-- grey text -->
+    <color name="border">#E2E8F0</color>         <!-- card borders -->
+    <color name="success">#16A34A</color>        <!-- green -->
+    <color name="success_light">#DCFCE7</color>
+    <color name="error">#DC2626</color>          <!-- red -->
+    <color name="error_light">#FEE2E2</color>
+</resources>

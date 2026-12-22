@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme (light, blue) -->
+    <style name="Base.Theme.ICT602PROJECT" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/primary_dark</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_main</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="colorSecondaryContainer">@color/primary_light</item>
+    </style>
+
+    <style name="Theme.ICT602PROJECT" parent="Base.Theme.ICT602PROJECT" />
+</resources>
