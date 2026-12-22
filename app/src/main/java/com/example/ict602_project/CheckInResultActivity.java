@@ -263,18 +263,28 @@ public class CheckInResultActivity extends AppCompatActivity {
             ivSelfie.setPadding(0, 0, 0, 0);
             ivSelfie.setImageBitmap(small);
 
-            saveSelfie(base64);
+            saveSelfie(base64, small);
         } catch (Exception e) {
             Toast.makeText(this, "Could not process photo: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
-    /** Save the selfie into BOTH copies of the check-in record. */
-    private void saveSelfie(String base64) {
+    /** Full selfie -> attendance (organiser sees it). Tiny thumbnail -> history (fast lists). */
+    private void saveSelfie(String base64, Bitmap small) {
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        // Make a 96 px thumbnail (about 3 KB)
+        float s = 96f / Math.max(small.getWidth(), small.getHeight());
+        Bitmap thumb = Bitmap.createScaledBitmap(small,
+                Math.max(1, Math.round(small.getWidth() * s)),
+                Math.max(1, Math.round(small.getHeight() * s)), true);
+        ByteArrayOutputStream tOut = new ByteArrayOutputStream();
+        thumb.compress(Bitmap.CompressFormat.JPEG, 70, tOut);
+        String thumbBase64 = Base64.encodeToString(tOut.toByteArray(), Base64.NO_WRAP);
+
         Map<String, Object> updates = new HashMap<>();
         updates.put("/" + Constants.DB_ATTENDANCE + "/" + eventId + "/" + uid + "/selfie", base64);
-        updates.put("/" + Constants.DB_HISTORY + "/" + uid + "/" + eventId + "/selfie", base64);
+        updates.put("/" + Constants.DB_HISTORY + "/" + uid + "/" + eventId + "/selfieThumb", thumbBase64);
 
         tvSelfie.setText("Uploading selfie…");
         btnSelfie.setEnabled(false);

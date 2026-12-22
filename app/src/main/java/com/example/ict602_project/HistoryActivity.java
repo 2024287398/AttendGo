@@ -189,6 +189,7 @@ public class HistoryActivity extends AppCompatActivity {
     }
 
     // ---------- Tap a row: details + full selfie ----------
+    // ---------- Tap a row: details + full selfie (loaded only now) ----------
     private void showDetails(Attendance a) {
         SimpleDateFormat fmt = new SimpleDateFormat("EEEE, d MMM yyyy · h:mm a", Locale.ENGLISH);
 
@@ -200,20 +201,32 @@ public class HistoryActivity extends AppCompatActivity {
         TextView info = new TextView(this);
         info.setText("Venue: " + a.getVenueName()
                 + "\nChecked in: " + fmt.format(new Date(a.getCheckInTime()))
-                + "\nDistance from venue: " + Math.round(a.getDistance()) + " m");
+                + "\nDistance from venue: " + a.getDistance() + " m");
         info.setTextSize(14);
         box.addView(info);
 
+        ImageView iv = new ImageView(this);
+        iv.setAdjustViewBounds(true);
+        iv.setPadding(0, pad / 2, 0, 0);
+
         if (hasSelfie(a)) {
-            try {
-                byte[] bytes = Base64.decode(a.getSelfie(), Base64.DEFAULT);
-                Bitmap bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
-                ImageView iv = new ImageView(this);
-                iv.setAdjustViewBounds(true);
-                iv.setImageBitmap(bmp);
-                iv.setPadding(0, pad / 2, 0, 0);
-                box.addView(iv);
-            } catch (Exception ignored) { }
+            box.addView(iv);
+            if (a.getSelfie() != null && !a.getSelfie().isEmpty()) {
+                showBase64(iv, a.getSelfie());          // old check-in: full photo already here
+            } else {
+                showBase64(iv, a.getSelfieThumb());     // show the small one first...
+                String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+                FirebaseDatabase.getInstance().getReference(Constants.DB_ATTENDANCE)
+                        .child(a.getEventId()).child(uid).child("selfie")
+                        .addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                                String full = snapshot.getValue(String.class);
+                                if (full != null && !full.isEmpty()) showBase64(iv, full); // ...then the full one
+                            }
+                            @Override public void onCancelled(@NonNull DatabaseError error) { }
+                        });
+            }
         }
 
         new AlertDialog.Builder(this)
@@ -221,6 +234,13 @@ public class HistoryActivity extends AppCompatActivity {
                 .setView(box)
                 .setPositiveButton("OK", null)
                 .show();
+    }
+
+    private void showBase64(ImageView iv, String s) {
+        try {
+            byte[] bytes = Base64.decode(s, Base64.DEFAULT);
+            iv.setImageBitmap(BitmapFactory.decodeByteArray(bytes, 0, bytes.length));
+        } catch (Exception ignored) { }
     }
 
     private boolean isThisMonth(long millis, Calendar now) {
@@ -231,6 +251,7 @@ public class HistoryActivity extends AppCompatActivity {
     }
 
     private boolean hasSelfie(Attendance a) {
-        return a.getSelfie() != null && !a.getSelfie().isEmpty();
+        return (a.getSelfieThumb() != null && !a.getSelfieThumb().isEmpty())
+                || (a.getSelfie() != null && !a.getSelfie().isEmpty());
     }
 }

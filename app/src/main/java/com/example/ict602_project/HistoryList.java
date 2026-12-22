@@ -92,17 +92,20 @@ public class HistoryList extends ArrayAdapter<Attendance> {
     }
 
     private Bitmap getSelfie(Attendance a) {
-        String s = a.getSelfie();
+        // New check-ins: tiny thumbnail. Old ones: the full selfie (still works).
+        String s = a.getSelfieThumb();
+        boolean isThumb = s != null && !s.isEmpty();
+        if (!isThumb) s = a.getSelfie();
         if (s == null || s.isEmpty()) return null;
 
-        String key = a.getEventId();
+        String key = a.getEventId() + "_" + s.length();
         if (selfieCache.containsKey(key)) return selfieCache.get(key);
 
         Bitmap bmp = null;
         try {
             byte[] bytes = Base64.decode(s, Base64.DEFAULT);
             BitmapFactory.Options opts = new BitmapFactory.Options();
-            opts.inSampleSize = 4; // small thumbnail, saves memory
+            opts.inSampleSize = isThumb ? 1 : 4; // thumbnail is already small
             bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.length, opts);
         } catch (Exception ignored) { }
         selfieCache.put(key, bmp);

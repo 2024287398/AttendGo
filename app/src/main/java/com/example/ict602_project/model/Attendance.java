@@ -11,6 +11,7 @@ public class Attendance {
     private long checkInTime;    // time of check-in as a number
     private int distance;        // metres from the venue when checking in
     private String selfie;       // optional photo as Base64 text (empty if none)
+    private String selfieThumb;  // tiny version for the History list
 
     // Empty constructor (required by Firebase)
     public Attendance() {
@@ -40,6 +41,7 @@ public class Attendance {
     public long getCheckInTime() { return checkInTime; }
     public int getDistance() { return distance; }
     public String getSelfie() { return selfie; }
+    public String getSelfieThumb() { return selfieThumb; }
 
     // Setters
     public void setEventId(String eventId) { this.eventId = eventId; }
@@ -51,4 +53,5 @@ public class Attendance {
     public void setCheckInTime(long checkInTime) { this.checkInTime = checkInTime; }
     public void setDistance(int distance) { this.distance = distance; }
     public void setSelfie(String selfie) { this.selfie = selfie; }
+    public void setSelfieThumb(String selfieThumb) { this.selfieThumb = selfieThumb; }
 }
